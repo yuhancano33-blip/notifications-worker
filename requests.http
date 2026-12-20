@@ -1,0 +1,28 @@
+@host = http://localhost:5276
+
+### Queue an email
+POST {{host}}/api/notifications
+Content-Type: application/json
+
+{ "channel": "Email", "recipient": "ana@example.com", "subject": "Order shipped", "message": "Your order is on its way." }
+
+### Queue an SMS
+POST {{host}}/api/notifications
+Content-Type: application/json
+
+{ "channel": "Sms", "recipient": "+573001234567", "message": "Your code is 4821" }
+
+### A recipient that always fails: watch the retries, then status Failed
+POST {{host}}/api/notifications
+Content-Type: application/json
+
+{ "channel": "Email", "recipient": "fail@example.com", "message": "This one will not arrive" }
+
+### List failed notifications
+GET {{host}}/api/notifications?status=Failed
+
+### Queue and status counters
+GET {{host}}/api/stats
+
+### Health (includes queue depth)
+GET {{host}}/health
